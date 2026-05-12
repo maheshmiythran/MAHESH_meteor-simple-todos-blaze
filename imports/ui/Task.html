@@ -1,0 +1,11 @@
+<template name="task">
+  <li class="task-item" data-task-id="{{_id}}">
+    <span class="drag-handle" title="Drag to reorder" aria-hidden="true">⠿</span>
+    <input type="checkbox" checked={{isChecked}} class="toggle-checked" />
+    <label class="{{#if isChecked}}checked{{/if}}">
+      <span class="task-category-badge category-{{category}}">{{categoryLabel}}</span>
+      <span class="task-text">{{text}}</span>
+    </label>
+    <button type="button" class="delete" aria-label="Delete task">&times;</button>
+  </li>
+</template>

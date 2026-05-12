@@ -1,0 +1,68 @@
+<body>
+  {{> mainContainer}}
+</body>
+
+<template name="mainContainer">
+  <div class="app">
+    <header>
+      <div class="app-bar">
+        <h1>📝 To Do List {{incompleteCount}}</h1>
+        {{#if isUserLoggedIn}}
+          <span class="user">{{getUser.username}} — Log out</span>
+        {{/if}}
+      </div>
+    </header>
+
+    <div class="main">
+      {{#if isUserLoggedIn}}
+        {{> form}}
+
+        <div class="toolbar">
+          <label class="field-inline">
+            <span>Category</span>
+            <select id="category-filter" aria-label="Filter by category">
+              <option value="all">All categories</option>
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </label>
+
+          <div class="filter">
+            <button type="button" id="hide-completed-button">
+              {{#if hideCompleted}}Show all{{else}}Hide completed{{/if}}
+            </button>
+          </div>
+        </div>
+
+        <p class="reorder-hint">{{reorderHint}}</p>
+
+        <ul id="task-list" class="tasks">
+          {{#each tasks}}
+            {{> task}}
+          {{/each}}
+        </ul>
+      {{else}}
+        {{> login}}
+      {{/if}}
+    </div>
+  </div>
+</template>
+
+<template name="form">
+  <form class="task-form">
+    <input
+      type="text"
+      name="text"
+      placeholder="Type to add new tasks"
+      required
+      autocomplete="off"
+    />
+    <select name="category" aria-label="Task category" class="task-category-select">
+      <option value="work">Work</option>
+      <option value="personal" selected>Personal</option>
+      <option value="urgent">Urgent</option>
+    </select>
+    <button type="submit">Add Task</button>
+  </form>
+</template>
